@@ -1,0 +1,114 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "MARKLIFEX2.PPD"
+*Manufacturer: "Marklife"
+*Product: "(Marklife X2 Label Printer)"
+*ModelName: "Marklife X2"
+*ShortNickName: "Marklife X2"
+*NickName: "Marklife X2 Label Printer"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+
+*% Filter chain - direct PDF handling
+*cupsFilter: "application/pdf 0 marklife-filter"
+*cupsFilter: "application/postscript 0 marklife-filter"
+*cupsFilter: "application/vnd.cups-raster 0 marklife-filter"
+
+*% Page sizes (этикетки)
+*OpenUI *PageSize: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: 40x30mm
+*PageSize 40x30mm/40x30mm: "<</PageSize[113.4 85.05]/ImagingBBox null>>setpagedevice"
+*PageSize 50x30mm/50x30mm: "<</PageSize[141.75 85.05]/ImagingBBox null>>setpagedevice"
+*PageSize 60x40mm/60x40mm: "<</PageSize[170.1 113.4]/ImagingBBox null>>setpagedevice"
+*PageSize 80x60mm/80x60mm: "<</PageSize[226.8 170.1]/ImagingBBox null>>setpagedevice"
+*PageSize 100x80mm/100x80mm: "<</PageSize[283.5 226.8]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: 40x30mm
+*PageRegion 40x30mm/40x30mm: "<</PageSize[113.4 85.05]/ImagingBBox null>>setpagedevice"
+*PageRegion 50x30mm/50x30mm: "<</PageSize[141.75 85.05]/ImagingBBox null>>setpagedevice"
+*PageRegion 60x40mm/60x40mm: "<</PageSize[170.1 113.4]/ImagingBBox null>>setpagedevice"
+*PageRegion 80x60mm/80x60mm: "<</PageSize[226.8 170.1]/ImagingBBox null>>setpagedevice"
+*PageRegion 100x80mm/100x80mm: "<</PageSize[283.5 226.8]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: 40x30mm
+*ImageableArea 40x30mm/40x30mm: "0 0 113.4 85.05"
+*ImageableArea 50x30mm/50x30mm: "0 0 141.75 85.05"
+*ImageableArea 60x40mm/60x40mm: "0 0 170.1 113.4"
+*ImageableArea 80x60mm/80x60mm: "0 0 226.8 170.1"
+*ImageableArea 100x80mm/100x80mm: "0 0 283.5 226.8"
+
+*DefaultPaperDimension: 40x30mm
+*PaperDimension 40x30mm/40x30mm: "113.4 85.05"
+*PaperDimension 50x30mm/50x30mm: "141.75 85.05"
+*PaperDimension 60x40mm/60x40mm: "170.1 113.4"
+*PaperDimension 80x60mm/80x60mm: "226.8 170.1"
+*PaperDimension 100x80mm/100x80mm: "283.5 226.8"
+
+*% Print density
+*OpenUI *PrintDensity/Print Density: PickOne
+*OrderDependency: 20 AnySetup *PrintDensity
+*DefaultPrintDensity: Medium
+*PrintDensity Light/Light: ""
+*PrintDensity Medium/Medium: ""
+*PrintDensity Dark/Dark: ""
+*CloseUI: *PrintDensity
+
+*% Resolution
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 DPI: "<</HWResolution[203 203]>>setpagedevice"
+*CloseUI: *Resolution
+
+*% Media type
+*OpenUI *MediaType/Media Type: PickOne
+*OrderDependency: 10 AnySetup *MediaType
+*DefaultMediaType: Labels
+*MediaType Labels/Label Paper: ""
+*MediaType Continuous/Continuous Paper: ""
+*CloseUI: *MediaType
+
+*% Copies
+*OpenUI *Copies/Copies: PickOne
+*OrderDependency: 20 AnySetup *Copies
+*DefaultCopies: 1
+*Copies 1/1: ""
+*Copies 2/2: ""
+*Copies 3/3: ""
+*Copies 4/4: ""
+*Copies 5/5: ""
+*CloseUI: *Copies
+
+*% Constraints
+*UIConstraints: *MediaType Continuous *PageSize 40x30mm
+*UIConstraints: *PageSize 40x30mm *MediaType Continuous
+
+*DefaultFont: Courier
+*Font Courier: Standard "(001.000)" Standard ROM
+*Font Courier-Bold: Standard "(001.000)" Standard ROM
+*Font Courier-Oblique: Standard "(001.000)" Standard ROM
+*Font Courier-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Helvetica: Standard "(001.000)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.000)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.000)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.000)" Standard ROM
+*Font Times-Roman: Standard "(001.000)" Standard ROM
+*Font Times-Bold: Standard "(001.000)" Standard ROM
+*Font Times-Italic: Standard "(001.000)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.000)" Standard ROM
+
+*% End of PPD file
