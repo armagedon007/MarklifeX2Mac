@@ -18,6 +18,31 @@
 		A100000E /* PrintEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000F /* PrintEngine.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXBuildRule section */
+		7A5D72AD2F86CF2400974634 /* PBXBuildRule */ = {
+			isa = PBXBuildRule;
+			compilerSpec = com.apple.compilers.proxy.script;
+			fileType = pattern.proxy;
+			inputFiles = (
+			);
+			isEditable = 1;
+			outputFiles = (
+			);
+			script = "# Type a script or drag a script file from your workspace to insert its path.\n";
+		};
+		7A5D72AE2F86CF2700974634 /* PBXBuildRule */ = {
+			isa = PBXBuildRule;
+			compilerSpec = com.apple.compilers.proxy.script;
+			fileType = pattern.proxy;
+			inputFiles = (
+			);
+			isEditable = 1;
+			outputFiles = (
+			);
+			script = "# Type a script or drag a script file from your workspace to insert its path.\n";
+		};
+/* End PBXBuildRule section */
+
 /* Begin PBXFileReference section */
 		7A4D83A62F75343500A88CEF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000000 /* MarklifePrintServiceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarklifePrintServiceApp.swift; sourceTree = "<group>"; };
@@ -138,6 +163,8 @@
 				A1000053 /* Resources */,
 			);
 			buildRules = (
+				7A5D72AE2F86CF2700974634 /* PBXBuildRule */,
+				7A5D72AD2F86CF2400974634 /* PBXBuildRule */,
 			);
 			dependencies = (
 			);
@@ -349,6 +376,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				"MTL_ENABLE_DEBUG_INFO[arch=*]" = INCLUDE_SOURCE;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marklife.printservice;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -394,6 +422,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				"MTL_ENABLE_DEBUG_INFO[arch=*]" = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marklife.printservice;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;

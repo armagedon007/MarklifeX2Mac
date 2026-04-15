@@ -40,7 +40,7 @@ class PrintServiceXPC {
             }
         }*/
 
-        print("[XPC] PrintService started, GUI socket: \(guiSocketPath)")
+        //print("[XPC] PrintService started, GUI socket: \(guiSocketPath)")
     }
 
     /// Создаёт socket для приёма заданий от Agent
@@ -63,12 +63,13 @@ class PrintServiceXPC {
                 bind(serverSocket, $0, addrSize)
             }
         } == 0 else {
+            let err = errno
+            print("[XPC] bind error: \(String(cString: strerror(err))) (errno=\(err))")
             close(serverSocket)
             return
         }
-        
         chmod(guiSocketPath, 0o666)
-        guard listen(serverSocket, SOMAXCONN) == 0 else {
+        guard listen(serverSocket, 5) == 0 else {
             close(serverSocket)
             return
         }
@@ -181,14 +182,15 @@ class PrintServiceXPC {
             let height = Int(parts[2]) ?? 30
             let density = Int(parts[3]) ?? 2
             let copies = Int(parts[4]) ?? 1
-            let filePath = parts[5]
+            let rotated = Int(parts[5]) ?? 0
+            let filePath = parts[6]
             
             print("[XPC] Job: \(jobId), file: \(filePath), copies: \(copies)")
             
             let fileURL = URL(fileURLWithPath: filePath)
             let tempFilePath = filePath  // сохраняем для удаления
             
-            processPrintJob(fileURL: fileURL, jobId: jobId, title: "Print", width: width, height: height, density: density, copies: copies) {
+            processPrintJob(fileURL: fileURL, jobId: jobId, title: "Print", width: width, height: height, density: density, copies: copies, rotated: rotated) {
                 // Callback после успешной печати - удаляем временный файл
                 //print("[XPC] Print completed, deleting temp file: \(tempFilePath)")
                 //try? FileManager.default.removeItem(atPath: tempFilePath)
@@ -246,7 +248,7 @@ class PrintServiceXPC {
 
     private func processPrintJob(
         fileURL: URL, jobId: String = "", title: String = "", width: Int = 40, height: Int = 30,
-        density: Int = 2, copies: Int = 1, onComplete: (() -> Void)? = nil
+        density: Int = 2, copies: Int = 1, rotated: Int = 0, onComplete: (() -> Void)? = nil
     ) {
         guard AppState.shared.isConnected else {
             print("[XPC] Printer not connected")
@@ -262,7 +264,7 @@ class PrintServiceXPC {
         }
 
         printEngine?.printFile(
-            url: fileURL, width: width, height: height, density: density, copies: copies)
+            url: fileURL, width: width, height: height, density: density, copies: copies, rotated: rotated)
 
         // После успешной печати вызываем callback
         onComplete?()

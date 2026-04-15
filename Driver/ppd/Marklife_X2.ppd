@@ -1,0 +1,195 @@
+*PPD-Adobe:             "4.3"
+*%
+*% Create By Caissa 2025/01/21 15:09
+*% Modified for custom sizes
+*%
+*FormatVersion:         "4.3"
+*FileVersion:           "1.0.1"
+*LanguageVersion:       English
+*LanguageEncoding:      ISOLatin1
+*PCFileName:            "Marklife_X2.ppd"
+*Manufacturer:          "Marklife"
+*Product:               "(X2)"
+*ModelName:             "X2"
+*NickName:              "X2"
+*ShortNickName:         "X2"
+*1284DeviceID:          "MFG:Marklife ;CMD:XPP,XL;MDL:X2;CLS:PRINTER"
+*cupsVersion:           1.2
+*cupsManualCopies:      False
+*cupsFilter:            "application/vnd.cups-raster 0 marklife-filter"
+*cupsFilter:            "application/pdf 0 marklife-filter"
+*cupsFilter:            "application/postscript 0 marklife-filter"
+*PSVersion:             "(3010.000) 550"
+*PSVersion:             "(3010.000) 651"
+*PSVersion:             "(3010.000) 652"
+*PSVersion:             "(3010.000) 653"
+*PSVersion:             "(3010.000) 704"
+*PSVersion:             "(3010.000) 705"
+*PSVersion:             "(3010.000) 800"
+*LanguageLevel:         "3"
+*ColorDevice:           False
+*DefaultColorSpace:     Gray
+*FileSystem:            False
+*Throughput:            "1"
+*LandscapeOrientation:  Plus90
+*VariablePaperSize:     True
+*TTRasterizer:          Type42
+*cupsLanguages:         "en zh_CN zh_TW"
+
+*%  72 dots per inch, 25.4mm per inch
+*%   2 inch =  144 dots = 50.8mm
+*%  90 inch = 6480 dots = 2286mm
+*%  5mm = 5 / 25.4 * 72 = 14.17
+*MaxMediaWidth:         "300"
+*MaxMediaHeight:        "6480"
+*HWMargins:             0.00 0.00 0.00 0.00
+*ParamCustomPageSize    Width:          1 points 14.17 300
+*ParamCustomPageSize    Height:         2 points 14.17 6480
+*ParamCustomPageSize    WidthOffset:    3 points 0 0
+*ParamCustomPageSize    HeightOffset:   4 points 0 0
+*ParamCustomPageSize    Orientation:    5 int 0 0
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*RequiresPageRegion     All:            True
+
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: w113h85
+*PageSize w57h57/20x20mm (20x20mm): "<</PageSize[57 57]/ImagingBBox null>>setpagedevice"
+*PageSize w113h85/40x30mm (40x30mm): "<</PageSize[113 85]/ImagingBBox null>>setpagedevice"
+*PageSize w122h71/43x25mm (43x25mm): "<</PageSize[122 71]/ImagingBBox null>>setpagedevice"
+*PageSize w142h85/50x30mm (50x30mm): "<</PageSize[142 85]/ImagingBBox null>>setpagedevice"
+*PageSize w170h113/60x40mm (60x40mm): "<</PageSize[170 113]/ImagingBBox null>>setpagedevice"
+*PageSize w227h170/80x60mm (80x60mm): "<</PageSize[227 170]/ImagingBBox null>>setpagedevice"
+*PageSize w283h226/100x80mm (100x80mm): "<</PageSize[283 226]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: w113h85
+*PageRegion w57h57/20x20mm (20x20mm): "<</PageSize[57 57]/ImagingBBox null>>setpagedevice"
+*PageRegion w113h85/40x30mm (40x30mm): "<</PageSize[113 85]/ImagingBBox null>>setpagedevice"
+*PageRegion w122h71/43x25mm (43x25mm): "<</PageSize[122 71]/ImagingBBox null>>setpagedevice"
+*PageRegion w142h85/50x30mm (50x30mm): "<</PageSize[142 85]/ImagingBBox null>>setpagedevice"
+*PageRegion w170h113/60x40mm (60x40mm): "<</PageSize[170 113]/ImagingBBox null>>setpagedevice"
+*PageRegion w227h170/80x60mm (80x60mm): "<</PageSize[227 170]/ImagingBBox null>>setpagedevice"
+*PageRegion w283h226/100x80mm (100x80mm): "<</PageSize[283 226]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: w113h85
+*ImageableArea w57h57/20x20mm (20x20mm): "0 0 57 57"
+*ImageableArea w113h85/40x30mm (40x30mm): "0 0 113 85"
+*ImageableArea w122h71/43x25mm (43x25mm): "0 0 122 71"
+*ImageableArea w142h85/50x30mm (50x30mm): "0 0 142 85"
+*ImageableArea w170h113/60x40mm (60x40mm): "0 0 170 113"
+*ImageableArea w227h170/80x60mm (80x60mm): "0 0 227 170"
+*ImageableArea w283h226/100x80mm (100x80mm): "0 0 283 226"
+
+*DefaultPaperDimension: w113h85
+*PaperDimension w57h57/20x20mm (20x20mm): "57 57"
+*PaperDimension w113h85/40x30mm (40x30mm): "113 85"
+*PaperDimension w122h71/43x25mm (43x25mm): "122 71"
+*PaperDimension w142h85/50x30mm (50x30mm): "142 85"
+*PaperDimension w170h113/60x40mm (60x40mm): "170 113"
+*PaperDimension w227h170/80x60mm (80x60mm): "227 170"
+*PaperDimension w283h226/100x80mm (100x80mm): "283 226"
+
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 300 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 dpi x 203 dpi: "<</HWResolution[203 203]/cupsBitsPerColor 8/cupsRowCount 8/cupsRowFeed 0/cupsRowStep 0/cupsColorSpace 0>>setpagedevice"
+*CloseUI: *Resolution
+
+*OpenGroup: General/General
+
+*OpenUI *Horizontal/Horizontal: PickOne
+*OrderDependency: 130 AnySetup *Horizontal
+*DefaultHorizontal: 0
+*Horizontal 0/0mm: "%%"
+*Horizontal 1/1mm: "%%"
+*Horizontal 2/2mm: "%%"
+*Horizontal 3/3mm: "%%"
+*Horizontal 4/4mm: "%%"
+*Horizontal 5/5mm: "%%"
+*Horizontal 6/6mm: "%%"
+*Horizontal 7/7mm: "%%"
+*Horizontal 8/8mm: "%%"
+*Horizontal 9/9mm: "%%"
+*Horizontal 10/10mm: "%%"
+*CloseUI: *Horizontal
+
+*OpenUI *Vertical/Vertical: PickOne
+*OrderDependency: 140 AnySetup *Vertical
+*DefaultVertical: 0
+*Vertical 0/0mm: "%%"
+*Vertical 1/1mm: "%%"
+*Vertical 2/2mm: "%%"
+*Vertical 3/3mm: "%%"
+*Vertical 4/4mm: "%%"
+*Vertical 5/5mm: "%%"
+*Vertical 6/6mm: "%%"
+*Vertical 7/7mm: "%%"
+*Vertical 8/8mm: "%%"
+*Vertical 9/9mm: "%%"
+*Vertical 10/10mm: "%%"
+*CloseUI: *Vertical
+
+*OpenUI *Rotate/Rotate: PickOne
+*OrderDependency: 160 AnySetup *Rotate
+*DefaultRotate: 0
+*Rotate 0/0: "%%"
+*Rotate 2/90: "%%"
+*Rotate 1/180: "%%"
+*Rotate 3/270: "%%"
+*CloseUI: *Rotate
+
+*OpenUI *ImgMirror/MirrorImage: PickOne
+*OrderDependency: 160 AnySetup *ImgMirror
+*DefaultImgMirror: 0
+*ImgMirror 0/False: "%%"
+*ImgMirror 1/True: "%%"
+*CloseUI: *ImgMirror
+
+*OpenUI *ImgNegative/NegativeImage: PickOne
+*OrderDependency: 160 AnySetup *ImgNegative
+*DefaultImgNegative: 0
+*ImgNegative 0/False: "%%"
+*ImgNegative 1/True: "%%"
+*CloseUI: *ImgNegative
+
+*CloseGroup: General
+
+*OpenGroup: PrinterOptions/Printer Options
+
+*OpenUI *MediaType/MediaType: PickOne
+*OrderDependency: 20 AnySetup *MediaType
+*DefaultMediaType: 1
+*MediaType 0/Continuous: ""
+*MediaType 1/Label With Gap: ""
+*MediaType 2/Label With Marks: ""
+*CloseUI: *MediaType
+
+*OpenUI *Darkness/Darkness: PickOne
+*OrderDependency: 120 AnySetup *Darkness
+*DefaultDarkness: 10
+*Darkness 6/Light: "%%"
+*Darkness 10/Normal: "%%"
+*Darkness 14/Dark: "%%"
+*CloseUI: *Darkness
+
+*CloseGroup: PrinterOptions
+
+*DefaultFont: Courier
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Courier-Oblique: Standard "(002.004S)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.004S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.007S)" Standard ROM
+
+*% End of PPD

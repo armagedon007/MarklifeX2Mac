@@ -57,6 +57,12 @@ class BluetoothManager: NSObject, ObservableObject {
     private var batteryTimer: Timer?
     private let batteryInterval: TimeInterval = 300.0  // Каждые 5 минут
 
+    // Мониторинг потери связи
+    private var connectionHealthTimer: Timer?
+    private let connectionHealthInterval: TimeInterval = 5.0
+    private var consecutiveHealthCheckFailures = 0
+    private let maxHealthCheckFailures = 2
+
     // Flow control для X2 принтера
     private var availableCredits: Int = 0
     private let creditLock: NSLock = NSLock()
@@ -140,6 +146,103 @@ class BluetoothManager: NSObject, ObservableObject {
     func stopBatteryMonitoring() {
         batteryTimer?.invalidate()
         batteryTimer = nil
+    }
+
+    /// Запуск мониторинга потери связи
+    func startConnectionHealthMonitoring() {
+        stopConnectionHealthMonitoring()
+        consecutiveHealthCheckFailures = 0
+
+        connectionHealthTimer = Timer.scheduledTimer(
+            withTimeInterval: connectionHealthInterval, repeats: true
+        ) { [weak self] _ in
+            self?.performConnectionHealthCheck()
+        }
+
+        NSLog(
+            "🫀 Мониторинг связи с принтером запущен (каждые %.0f сек)", connectionHealthInterval)
+    }
+
+    /// Остановка мониторинга потери связи
+    func stopConnectionHealthMonitoring() {
+        connectionHealthTimer?.invalidate()
+        connectionHealthTimer = nil
+        consecutiveHealthCheckFailures = 0
+    }
+
+    private func performConnectionHealthCheck() {
+        guard let peripheral = connectedPeripheral else {
+            stopConnectionHealthMonitoring()
+            return
+        }
+
+        if peripheral.state != .connected {
+            NSLog(
+                "❌ Обнаружена потеря связи: peripheral.state = %ld", peripheral.state.rawValue)
+            handleConnectionLoss(for: peripheral, reason: "Peripheral state is no longer connected")
+            return
+        }
+
+        requestBatteryLevel { [weak self] battery in
+            guard let self = self else { return }
+
+            if battery != nil {
+                self.consecutiveHealthCheckFailures = 0
+                return
+            }
+
+            self.consecutiveHealthCheckFailures += 1
+            NSLog(
+                "⚠️ Проверка связи не удалась (%d/%d)",
+                self.consecutiveHealthCheckFailures,
+                self.maxHealthCheckFailures)
+
+            if self.consecutiveHealthCheckFailures >= self.maxHealthCheckFailures {
+                self.handleConnectionLoss(
+                    for: peripheral,
+                    reason: "Health check timed out repeatedly"
+                )
+            }
+        }
+    }
+
+    private func handleConnectionLoss(for peripheral: CBPeripheral, reason: String) {
+        NSLog("❌ Потеря связи с принтером: %@", reason)
+
+        stopConnectionHealthMonitoring()
+        stopBatteryMonitoring()
+        cancelParameterRequest()
+        readCallback = nil
+        receivedData.removeAll()
+        awaitingWriteAck = false
+        pendingCommandTimeout = nil
+
+        PrintServiceXPC.shared.stopSocketServer()
+
+        connectedPeripheral = nil
+        writeCharacteristic = nil
+        connectedDevice = nil
+
+        if let index = discoveredDevices.firstIndex(where: {
+            $0.address == peripheral.identifier.uuidString
+        }) {
+            discoveredDevices[index].status = .disconnected
+        }
+
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(
+                name: NSNotification.Name("ConnectionStateChanged"), object: nil)
+        }
+
+        if let centralManager = centralManager, peripheral.state == .connected {
+            centralManager.cancelPeripheralConnection(peripheral)
+        }
+
+        if autoReconnectEnabled {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
+                self?.startScanning()
+            }
+        }
     }
 
     /// Запуск автоподключения к сохраненному устройству
@@ -745,6 +848,25 @@ class BluetoothManager: NSObject, ObservableObject {
         }
     }
 
+    private func getPaperLevel(from data: Data) -> Int? {
+        guard data.count >= 8 else {
+            return nil
+        }
+        
+        let checksum = Int(data[3]) + Int(data[4]) + Int(data[5]) + Int(data[6])
+        
+        guard (checksum & 0xFF) == Int(data[7]) else { return nil }
+        
+        let used = (Int(data[3]) << 8) | Int(data[4])
+        let total = (Int(data[5]) << 8) | Int(data[6])
+        
+        guard used > 0 else {
+            return nil
+        }
+        let percentage = Int(((Double(total) / Double(used)) * 100.0).rounded())
+        return min(100, max(0, percentage))
+    }
+
     /// Проверка буфера перед отправкой команды - обрабатываем запоздалые ответы
     private func checkBufferForDelayedResponses() {
         guard !receivedData.isEmpty else { return }
@@ -756,9 +878,10 @@ class BluetoothManager: NSObject, ObservableObject {
         if receivedData.count >= 8 && receivedData[0] == 0x1A && receivedData[1] == 0x1F
             && receivedData[2] == 0x06
         {
-            let paperLevel = Int(receivedData[3]) * 2
-            NSLog("✅ Обработан запоздалый ответ на запрос бумаги: %d%%", paperLevel)
-            updatePaperLevelInUI(paperLevel)
+            if let paperLevel = getPaperLevel(from: receivedData) {
+                NSLog("✅ Обработан запоздалый ответ на запрос бумаги: %d%%", paperLevel)
+                updatePaperLevelInUI(paperLevel)
+            }
             receivedData.removeAll()
             return
         }
@@ -979,10 +1102,10 @@ class BluetoothManager: NSObject, ObservableObject {
 
             // Проверяем что это правильный ответ (начинается с 1A 1F 06)
             if data.count >= 8 && data[0] == 0x1A && data[1] == 0x1F && data[2] == 0x06 {
-                // Байт 3 * 2 = процент
-                let paperLevel = Int(data[3]) * 2
-                NSLog("📄 Остаток бумаги: %d%%", paperLevel)
-                completion(paperLevel)
+                if let paperLevel = self.getPaperLevel(from: data) {
+                    NSLog("📄 Остаток бумаги: %d%%", paperLevel)
+                    completion(paperLevel)
+                }
             } else {
                 NSLog("❌ Неверный формат ответа на запрос бумаги")
                 let hex = data.map { String(format: "%02X", $0) }.joined(separator: " ")
@@ -1227,6 +1350,7 @@ extension BluetoothManager: CBCentralManagerDelegate {
 
         // Запускаем периодический опрос батареи
         startBatteryMonitoring()
+        startConnectionHealthMonitoring()
 
         // Обновить статус устройства
         if let index = discoveredDevices.firstIndex(where: {
@@ -1262,31 +1386,10 @@ extension BluetoothManager: CBCentralManagerDelegate {
             print("Disconnected from \(peripheral.name ?? "device")")
         }
 
-        // Удаляем socket при потере связи
-        PrintServiceXPC.shared.stopSocketServer()
-
-        connectedPeripheral = nil
-        writeCharacteristic = nil
-        connectedDevice = nil
-
-        if let index = discoveredDevices.firstIndex(where: {
-            $0.address == peripheral.identifier.uuidString
-        }) {
-            discoveredDevices[index].status = .disconnected
-        }
-
-        // Уведомляем об изменении состояния подключения
-        DispatchQueue.main.async {
-            NotificationCenter.default.post(
-                name: NSNotification.Name("ConnectionStateChanged"), object: nil)
-        }
-
-        // Автоподключение - начинаем сканирование
-        if autoReconnectEnabled {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
-                self?.startScanning()
-            }
-        }
+        handleConnectionLoss(
+            for: peripheral,
+            reason: error?.localizedDescription ?? "System disconnected peripheral"
+        )
     }
 
     func centralManager(
